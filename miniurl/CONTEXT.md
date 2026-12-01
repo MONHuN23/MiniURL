@@ -84,7 +84,13 @@ We are expanding this Laravel 13 project from a simple URL shortener into a **Hu
   - [x] `UserController` (`edit`, `update`, `destroy` with Auth logout & session invalidation) + `routes/web.php` + `php artisan storage:link` + `profile.blade.php` + navbar avatar pill + `RegisterController` auto-login fix
   - [x] *(Optional follow-up)* Refactor `PasswordService` to use `getDirty()` loop too
 - [x] **Quick Refresher (Before Next Feature):** Review `LoginController` (and `RegisterController` / `UserController::destroy`) — how `session()->regenerate()`, `session()->invalidate()`, and `session()->regenerateToken()` work, and the difference between a **Session ID** vs. a **CSRF token** (and why each matters for security).
-- [ ] Database Design Session (User-Led): Tags (`N:M`) + Sharing (`N:M` with extra pivot columns)
-- [ ] Tags (`N:M`) implementation
+- [x] Database Design Session (User-Led): Tags (`N:M`) + Sharing (`N:M` with extra pivot columns)
+- [ ] Tags (`N:M`) implementation *(in progress on `feature/tags`)*
+  - [x] Migrations (`create_tags_table` with `user_id` + `unique(['name', 'user_id'])`, `create_link_tag_table` with `unique(['link_id', 'tag_id'])`) & migrated
+  - [x] Eloquent relationships (`Tag::user()`, `Tag::links()`, `User::tags()`, `Link::tags()`)
+  - [x] Tag FormRequests (`CreateTagRequest`, `UpdateTagRequest` with per-user `Rule::unique`) & `TagPolicy` (`update`, `delete`)
+  - [ ] Fix tiny bug in `TagController::destroy()` (`Gate::authorize('destroy', ...)` → `'delete'`) + leading `/` on `DELETE /tags/{tag}` in `routes/web.php`
+  - [ ] Part B: Attach/sync tags on Links (`UpdateLinkRequest`, `LinkService::generateShortUrlIfNotExists` with `sync()`, `LinkController::index` with `with('tags')`, `whereHas()`, and passing `$tags`)
+  - [ ] Update `links.blade.php` UI (manage tags, attach to links, filter by tag) + browser test
 - [ ] Sharing between users (`N:M` with extra pivot columns) + Policy updates
 - [ ] Custom Middleware practice

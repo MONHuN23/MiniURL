@@ -38,4 +38,8 @@ class User extends Authenticatable
     public function passwords() {
         return $this->hasMany(Password::class);
     }
+
+    public function tags() {
+        return $this->hasMany(Tag::class);
+    }
 }
